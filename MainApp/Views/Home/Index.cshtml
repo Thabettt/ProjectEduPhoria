@@ -80,7 +80,25 @@ else
             {
                 <div class="mt-4">
                     <a href="@Url.Action("Index", "Instructors")" class="btn btn-primary btn-lg me-2">View Instructors</a>
-                    <a href="@Url.Action("Index", "Learners")" class="btn btn-secondary btn-lg">View Learners</a>
+                    <a href="@Url.Action("Index", "Learners")" class="btn btn-secondary btn-lg me-2">View Learners</a>
+                    <a href="@Url.Action("Index", "Courses")" class="btn btn-success btn-lg me-2">Manage Courses</a>
+                    <a href="@Url.Action("Index", "Modules")" class="btn btn-info btn-lg">Manage Modules</a>
+                </div>
+            }
+            @if (userRole == "Instructor")
+            {
+                <div class="mt-4">
+                    <a href="@Url.Action("Index", "Courses")" class="btn btn-success btn-lg me-2">Manage Courses</a>
+                    <a href="@Url.Action("Index", "Modules")" class="btn btn-info btn-lg">Manage Modules</a>
+                </div>
+            }
+            @if (userRole == "Learner")
+            {
+                <div class="mt-4">
+                    <a href="@Url.Action("Index", "Courses")" class="btn btn-primary btn-lg">View Courses</a>
+                </div>
+                <div class="mt-4">
+                    <a href="@Url.Action("Enroll", "Courses")" class="btn btn-primary btn-lg">Enroll in Courses</a>
                 </div>
             }
         </div>

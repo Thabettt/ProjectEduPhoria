@@ -1,5 +1,6 @@
 ﻿// Models/Learner.cs
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -28,5 +29,7 @@ namespace MainApp.Models
 
         [ForeignKey("Email")]
         public virtual Users EmailNavigation { get; set; }
+
+        public virtual ICollection<CourseEnrollment> CourseEnrollments { get; set; } = new List<CourseEnrollment>();
     }
 }

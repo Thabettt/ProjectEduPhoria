@@ -21,6 +21,7 @@ namespace MainApp.Models
         public virtual DbSet<Instructor> Instructors { get; set; }
         public virtual DbSet<Learner> Learners { get; set; }
         public virtual DbSet<Users> Users { get; set; }
+        public virtual DbSet<Module> Modules { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
@@ -157,11 +158,36 @@ namespace MainApp.Models
                     .HasConstraintName("FK__Learner__Email__6C5905DD");
             });
 
+            modelBuilder.Entity<Module>(entity =>
+            {
+                entity.HasKey(e => new { e.ModuleId, e.CourseId }).HasName("PK__Modules__47E6A09F3F1F3B32");
+
+                entity.Property(e => e.ModuleId)
+                    .ValueGeneratedOnAdd()
+                    .HasColumnName("ModuleID");
+                entity.Property(e => e.CourseId).HasColumnName("CourseID");
+                entity.Property(e => e.ContentUrl)
+                    .HasMaxLength(255)
+                    .IsUnicode(false)
+                    .HasColumnName("contentURL");
+                entity.Property(e => e.Difficulty).HasColumnName("difficulty");
+                entity.Property(e => e.Title)
+                    .HasMaxLength(255)
+                    .IsUnicode(false);
+
+                entity.HasOne(d => d.Course)
+                    .WithMany(p => p.Modules)
+                    .HasForeignKey(d => d.CourseId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__Modules__CourseID");
+            });
+
             OnModelCreatingPartial(modelBuilder);
         }
 
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
         public DbSet<MainApp.Models.PersonalizationProfile> PersonalizationProfile { get; set; } = default!;
         public DbSet<MainApp.Models.LearningPath> LearningPath { get; set; } = default!;
+        public DbSet<MainApp.Models.Course> Course { get; set; } = default!;
     }
 }

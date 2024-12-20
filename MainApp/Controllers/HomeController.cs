@@ -24,15 +24,16 @@ public class HomeController : Controller
             var user = await _userManager.GetUserAsync(User);
             if (user != null)
             {
-                if (await _userManager.IsInRoleAsync(user, "Admin"))
+                var roles = await _userManager.GetRolesAsync(user);
+                if (roles.Contains("Admin"))
                 {
                     userRole = "Admin";
                 }
-                else if (await _userManager.IsInRoleAsync(user, "Learner"))
+                else if (roles.Contains("Learner"))
                 {
                     userRole = "Learner";
                 }
-                else if (await _userManager.IsInRoleAsync(user, "Instructor"))
+                else if (roles.Contains("Instructor"))
                 {
                     userRole = "Instructor";
                 }

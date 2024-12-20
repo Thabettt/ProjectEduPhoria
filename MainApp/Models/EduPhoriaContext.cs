@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using MainApp.Models;
 
 namespace MainApp.Models
 {
@@ -160,5 +161,7 @@ namespace MainApp.Models
         }
 
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+        public DbSet<MainApp.Models.PersonalizationProfile> PersonalizationProfile { get; set; } = default!;
+        public DbSet<MainApp.Models.LearningPath> LearningPath { get; set; } = default!;
     }
 }

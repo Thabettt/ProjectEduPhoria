@@ -20,9 +20,6 @@ namespace MainApp.Models
         public virtual DbSet<Course> Course { get; set; }
         public virtual DbSet<Learner> Learners { get; set; } // Add this line
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?Linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-            => optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=EduPhoriaSystem;Trusted_Connection=True;");
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
